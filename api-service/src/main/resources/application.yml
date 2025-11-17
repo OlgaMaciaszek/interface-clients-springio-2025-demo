@@ -4,26 +4,23 @@ spring:
   application:
     name: api
   http:
-    client:
-      service:
-        read-timeout: 8888ms
+    clients:
+      read-timeout: 8888ms
+    serviceclient:
+      default: # default group (no load balancing)
+        base-url: http://localhost:8083
+        connect-timeout:
+          nanos: 6666
         default-header:
-          -test2: test2
-        group:
-          -default: # default group (no load balancing)
-            base-url: http://localhost:8083
-            connect-timeout:
-              nanos: 6666
-            default-header:
-              -test: test
-          -company:
-            base-url: lb://company
-            read-timeout: # override default
-              nanos: 9999
-          -employee:
-            # baseUrl resolved by LoadBalancer
-            -default-header:
-              -test: test
+          -test: test
+      company:
+        base-url: lb://company
+        read-timeout: # override default
+          nanos: 9999
+      employee:
+        # baseUrl resolved by LoadBalancer
+        default-header:
+          -test: test
   cloud:
     compatibility-verifier:
       enabled: false
